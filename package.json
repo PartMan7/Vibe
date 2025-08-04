@@ -1,8 +1,9 @@
 {
-  "name": "vibe",
-  "module": "src/index.ts",
+  "name": "thyst",
+  "module": "dist/thyst.css",
   "type": "module",
   "scripts": {
+    "build": "sass styles/thyst.scss dist/thyst.css",
     "prettier": "prettier . --write",
     "precommit": "bun prettier",
     "prepare": "husky"
@@ -14,5 +15,9 @@
   },
   "peerDependencies": {
     "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "postcss": "^8.5.3",
+    "sass": "^1.87.0"
   }
 }

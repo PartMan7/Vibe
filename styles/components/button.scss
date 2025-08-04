@@ -1,0 +1,42 @@
+[data-thyst] {
+  button {
+    color: var(--thyst-text-primary);
+
+    border-width: 1px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+
+    padding-inline: 12px;
+    padding-block: 6px;
+
+    &,
+    &[data-variant='primary'] {
+      border-color: var(--thyst-border-neutral);
+      background-color: var(--thyst-bg-interactive);
+
+      &:focus {
+        border-color: var(--thyst-border-focus);
+      }
+      &:hover {
+        background-color: var(--thyst-bg-hover);
+      }
+    }
+
+    &[data-variant='secondary'] {
+      border-color: var(--thyst-border-subtle);
+      background-color: var(--thyst-bg-primary);
+
+      &:focus {
+        border-color: var(--thyst-border-vivid);
+      }
+      &:hover {
+        background-color: var(--thyst-bg-secondary);
+        border-color: var(--thyst-border-neutral);
+      }
+    }
+
+    &[variant='unique'] {
+      border-color: TODO;
+    }
+  }
+}

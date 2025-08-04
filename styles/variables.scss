@@ -1,0 +1,45 @@
+// Theme variables use TailwindCSS as a reference
+@use 'sass:list';
+@function variable($name, $light, $dark) {
+  @return --thyst-#{$name} #{$light} #{$dark};
+}
+
+@mixin theme($variables) {
+  & {
+    @each $var in $variables {
+      #{list.nth($var, 1)}: #{list.nth($var, 3)};
+    }
+  }
+  @media (prefers-color-scheme: light) {
+    @each $var in $variables {
+      #{list.nth($var, 1)}: #{list.nth($var, 2)};
+    }
+  }
+  &[data-theme='dark'] {
+    @each $var in $variables {
+      #{list.nth($var, 1)}: #{list.nth($var, 3)};
+    }
+  }
+  &[data-theme='light'] {
+    @each $var in $variables {
+      #{list.nth($var, 1)}: #{list.nth($var, 2)};
+    }
+  }
+}
+
+[data-thyst] {
+  @include theme(
+    (
+      variable(bg-primary, #fafafa, #18181b),
+      variable(bg-secondary, #e4e4e7, #27272a),
+      variable(bg-interactive, #ddd6ff, #3c0366),
+      variable(bg-hover, #dab2ff, #59168b),
+      variable(text-primary, #18181b, #ffffff),
+      variable(text-secondary, #3f3f46, #d4d4d8),
+      variable(border-vivid, #27272a, #e4e4e7),
+      variable(border-neutral, #52525c, #9f9fa9),
+      variable(border-subtle, #e4e4e7, #27272a),
+      variable(border-focus, #ad46ff, #8200db)
+    )
+  );
+}
